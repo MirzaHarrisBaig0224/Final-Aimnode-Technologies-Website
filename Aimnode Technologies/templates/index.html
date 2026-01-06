@@ -1,0 +1,578 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ site_name }} | Digital Innovation & Creative Solutions{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="space-bg">
+    <div class="stars layer1"></div>
+    <div class="stars layer2"></div>
+</div>
+
+<div class="icon animate-spin"></div>
+<div class="orb animate-orbit-small"></div>
+
+
+<section class="hero" id="home">
+    <div class="hero-background">
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='images/dark-galaxy.3840x2160.mp4') }}" type="video/mp4">
+        </video>
+    </div>
+
+
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content" data-animate="fade-up">
+                <span class="hero-badge">Welcome to the Future</span>
+                <h1 class="hero-title">
+                    WELCOME TO<br>
+                    <span class="text-gradient">AIMNODE</span><br>
+                    TECHNOLOGIES
+                </h1>
+                <p class="hero-text">
+                    We craft cutting-edge digital experiences that push boundaries and transform your vision into
+                    reality. Innovation meets excellence.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#works" class="btn btn-glow">
+                        Explore Our Work
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-visual" data-animate="fade-left">
+                <div class="astronaut-container">
+                    <div class="orbit-ring orbit-ring-1"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <img src="{{ url_for('static', filename='images/astronaut-hero.png') }}" alt="Astronaut"
+                        class="astronaut-image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <span>Scroll Down</span>
+        <div class="scroll-arrow">↓</div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-visual" data-animate="fade-right">
+                <div class="rocket-container">
+                    <div class="orbit-ring"></div>
+                    <img src="{{ url_for('static', filename='images/Rocket.png') }}" alt="Rocket" class="rocket-image">
+                </div>
+                <div class="stats-card card-futuristic">
+                    <div class="stat">
+                        <span class="stat-value text-gradient">150+</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value text-gradient">50+</span>
+                        <span class="stat-label">Clients</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value text-gradient">5+</span>
+                        <span class="stat-label">Years</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-content" data-animate="fade-left">
+                <span class="section-label">About Us</span>
+                <h2 class="section-title">
+                    <span class="text-gradient">Empowering Brands,<br>Transforming Digital <br> Landscapes.</span><br>
+                </h2>
+                <p class="section-text">
+                    At Aimnode Technologies, we combine creativity with cutting-edge technology to deliver digital
+                    solutions that drive real results. Our team of experts is passionate about pushing boundaries and
+                    exceeding expectations.
+                </p>
+
+                <div class="features-grid">
+                    <div class="feature-card card-futuristic">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Precision</h4>
+                        <p>Every pixel matters</p>
+                    </div>
+                    <div class="feature-card card-futuristic">
+                        <div class="feature-icon">🚀</div>
+                        <h4>Innovation</h4>
+                        <p>Cutting-edge solutions</p>
+                    </div>
+                    <div class="feature-card card-futuristic">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Speed</h4>
+                        <p>Lightning-fast delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Work Section -->
+<section class="works-section" id="works">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <h2 class="section-title">OUR RECENT <span class="text-gradient">ACTIVITIES</span></h2>
+            <span class="section-label">Recent Work</span>
+            <p class="section-subtitle">Explore our latest projects and see how we bring creative visions to life</p>
+        </div>
+
+        <div class="works-grid">
+            {% for project in projects %}
+            <a href="#contact" class="work-card card-futuristic"
+                data-animate="fade-up" data-delay="{{ loop.index * 100 }}">
+                <div class="work-image">
+                    <div class="work-icon">
+                        {% if project.title == 'LOGO' %}🎨
+                        {% elif project.title == 'FLYER' %}📄
+                        {% elif project.title == 'MOBILE APP' %}📱
+                        {% elif project.title == 'UI-UX' %}✨
+                        {% elif project.title == 'LABEL DESIGN' %}🏷️
+                        {% else %}💼{% endif %}
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3 class="work-title">{{ project.title }}</h3>
+                    <span class="work-category">{{ project.category }}</span>
+                </div>
+                <div class="work-corners">
+                    <span class="corner tl"></span>
+                    <span class="corner tr"></span>
+                    <span class="corner bl"></span>
+                    <span class="corner br"></span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="section-cta" data-animate="fade-up">
+            <a href="#contact" class="btn btn-outline">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="testimonials-grid">
+
+            <!-- LEFT CONTENT -->
+            <div class="testimonials-content">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">
+                    WHAT OUR<br><span class="text-gradient">CLIENT SAYS</span>
+                </h2>
+                <p class="section-text">
+                    Our clients' success stories speak volumes about our dedication to excellence.
+                </p>
+
+                <div class="testimonial-stats">
+                    <div class="t-stat">
+                        <span class="t-stat-value text-gradient">98%</span>
+                        <span class="t-stat-label">Satisfaction</span>
+                    </div>
+                    <div class="t-stat">
+                        <span class="t-stat-value text-gradient">4.9</span>
+                        <span class="t-stat-label">Avg. Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SLIDER -->
+            <div class="testimonial-slider">
+
+                <button class="slider-btn left">&#10094;</button>
+                <button class="slider-btn right">&#10095;</button>
+
+                <div class="testimonial-card card-futuristic active">
+                    <div class="testimonial-astronaut">🧑‍🚀</div>
+                    <div class="testimonial-quote">❝</div>
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Aimnode Technologies delivered beyond expectations. Highly professional team."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>JASHOA ALBERT</h4>
+                            <span>CEO, TechCorp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card card-futuristic">
+                    <div class="testimonial-astronaut">🚀</div>
+                    <div class="testimonial-quote">❝</div>
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Outstanding design, fast delivery, and perfect communication throughout."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>SARAH WILLIAMS</h4>
+                            <span>Founder, NovaLabs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card card-futuristic">
+                    <div class="testimonial-astronaut">🌌</div>
+                    <div class="testimonial-quote">❝</div>
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "One of the best software houses we've worked with. Truly futuristic work!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>MICHAEL LEE</h4>
+                            <span>CTO, OrbitX</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Blog Section -->
+<section class="blog-section" id="blog">
+    <div class="container">
+        <div class="section-header" data-animate="fade-up">
+            <div class="header-left">
+                <span class="section-label">Blog</span>
+                <h2 class="section-title">LATEST FROM <span class="text-gradient">THE BLOG</span></h2>
+            </div>
+        </div>
+
+        <div class="blog-grid">
+            {% for post in blog_posts %}
+            <a href="#contact" class="blog-card card-futuristic"
+                data-animate="fade-up" data-delay="{{ loop.index * 100 }}">
+                <div class="blog-image">
+                    <span class="blog-icon">
+                        {% if post.category == 'Technology' %}💻
+                        {% elif post.category == 'Design' %}🎨
+                        {% else %}🤖{% endif %}
+                    </span>
+                    <span class="blog-category">{{ post.category }}</span>
+                </div>
+                <div class="blog-content">
+                    <span class="blog-date">📅 {{ post.date }}</span>
+                    <h3 class="blog-title">{{ post.title }}</h3>
+                    <p class="blog-excerpt">{{ post.excerpt }}</p>
+                    <span class="blog-link">Read More →</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-section">
+    <div class="container">
+        <div class="why-grid">
+            <div class="why-content" data-animate="fade-right">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">
+                    LET'S ELEVATE YOUR<br>
+                    <span class="text-gradient">DIGITAL PRESENCE</span><br>
+                    TOGETHER!
+                </h2>
+                <p class="section-text">Partner with us to transform your ideas into powerful digital experiences.</p>
+                <div class="sparkle-text">✨ Ready to transform your vision?</div>
+            </div>
+
+            <div class="why-features" data-animate="fade-left">
+                <div class="why-card card-futuristic">
+                    <div class="why-icon">💡</div>
+                    <div class="why-info">
+                        <h4>INNOVATION</h4>
+                        <p>We stay ahead of trends and bring cutting-edge solutions to every project.</p>
+                    </div>
+                </div>
+                <div class="why-card card-futuristic">
+                    <div class="why-icon">🎨</div>
+                    <div class="why-info">
+                        <h4>CUSTOMIZATION</h4>
+                        <p>Every solution is tailored to your unique needs and vision.</p>
+                    </div>
+                </div>
+                <div class="why-card card-futuristic">
+                    <div class="why-icon">👥</div>
+                    <div class="why-info">
+                        <h4>COLLABORATION</h4>
+                        <p>We work closely with you throughout the entire process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="page-hero" id="contact">
+    <div class="container">
+        <span class="section-label">Contact</span>
+        <h1 class="page-title">Get in <span class="text-gradient">Touch</span></h1>
+        <p class="page-subtitle">Ready to start your project? Let's talk!</p>
+    </div>
+</section>
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info" data-animate="fade-right">
+                <h2>Let's Create Something Amazing</h2>
+                <p>We're excited to hear about your project. Fill out the form and we'll get back to you within 24
+                    hours.</p>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Innovation Street, Tech City, TC 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@aimnode.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 234 567 890</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container card-futuristic" data-animate="fade-left">
+                <form id="contactForm" class="contact-form" action="/contact" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                            placeholder="Tell us about your project..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-glow btn-full">Send Message →</button>
+                </form>
+
+                <div id="formMessage" class="form-message"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- =========================
+     GSAP FULL ANIMATION SECTION
+     REPLACES ALL .animate-* CSS
+     ========================= -->
+<!-- GSAP Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+    function bounceText(selector) {
+        const elements = document.querySelectorAll(selector);
+
+        elements.forEach(el => {
+            const text = el.textContent;
+            el.textContent = "";
+            const letters = text.split("").map(char => {
+                const span = document.createElement("span");
+                span.textContent = char;
+                el.appendChild(span);
+                return span;
+            });
+
+            gsap.to(letters, {
+                y: -20,              // how high letters bounce
+                scale: 1.2,           // grow slightly
+                rotation: 5,          // tilt a bit
+                ease: "bounce.out",   // bounce effect
+                stagger: 0.05,        // stagger letters
+                repeat: -1,           // infinite loop
+                yoyo: true            // bounce back
+            });
+        });
+    }
+
+    // Activate bounce effect
+    bounceText(".bounce-text");
+    function waveText(selector, options = {}) {
+        const {
+            amplitude = 20,   // height of wave
+            speed = 1.2,      // animation speed
+            stagger = 0.08    // wave delay between letters
+        } = options;
+
+        document.querySelectorAll(selector).forEach(el => {
+            const text = el.textContent;
+            el.textContent = "";
+
+            const letters = [...text].map(char => {
+                const span = document.createElement("span");
+                span.textContent = char;
+                el.appendChild(span);
+                return span;
+            });
+
+            gsap.to(letters, {
+                y: amplitude,
+                ease: "sine.inOut",
+                duration: speed,
+                stagger: {
+                    each: stagger,
+                    repeat: -1,
+                    yoyo: true
+                }
+            });
+        });
+    }
+    waveText(".wave-text");
+
+    // Custom wave
+    waveText(".wave-text", {
+        amplitude: 30,
+        speed: 0.9,
+        stagger: 0.06
+    });
+    const testimonials = document.querySelectorAll(".testimonial-card");
+    const prevBtn = document.querySelector(".slider-btn.left");
+    const nextBtn = document.querySelector(".slider-btn.right");
+
+    let currentIndex = 0;
+
+    function showTestimonial(index) {
+        testimonials.forEach(card => card.classList.remove("active"));
+        testimonials[index].classList.add("active");
+    }
+
+    nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % testimonials.length;
+        showTestimonial(currentIndex);
+    });
+
+    prevBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+        showTestimonial(currentIndex);
+    });
+(() => {
+    const video = document.querySelector(".bg-video");
+
+    if (!video) return;
+
+    const maxZoom = 2;        // Maximum zoom
+    const zoomSpeed = 1200;   // Scroll distance to reach max zoom
+    const flipScroll = 800;   // ScrollY at which flip effect starts
+    const flipEnd = 1200;     // ScrollY at which flip is fully revealed
+    const maxBlur = 30;       // Maximum blur in px
+
+    // Smooth transitions
+    video.style.transition = "transform 0.2s ease-out, filter 0.2s ease-out";
+
+    window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+
+        // Zoom
+        let scale = 1 + scrollY / zoomSpeed;
+        scale = Math.min(scale, maxZoom);
+
+        // Flip & Blur
+        let blur = 0;
+        let flipped = 1; // scaleX: 1 normal, -1 flipped
+
+        if (scrollY >= flipScroll) {
+            const progress = Math.min((scrollY - flipScroll) / (flipEnd - flipScroll), 1);
+            blur = maxBlur * Math.sin(progress * Math.PI);   // Blur peaks at halfway
+            flipped = progress < 0.5 ? 1 : -1;              // Flip happens at halfway
+        }
+
+        video.style.transform = `scale(${scale}) scaleX(${flipped})`;
+        video.style.filter = `blur(${blur}px)`;
+    });
+})();
+
+    document.getElementById("contactForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const form = this;
+    const formMessage = document.getElementById("formMessage");
+    const button = form.querySelector("button");
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    const data = {
+        name: form.name.value,
+        email: form.email.value,
+        subject: form.subject.value,
+        message: form.message.value
+    };
+
+    try {
+        const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        formMessage.textContent = result.message || result.error;
+        formMessage.className = "form-message " + (result.success ? "success" : "error");
+
+        if (result.success) form.reset();
+
+    } catch (err) {
+        console.error(err);
+        formMessage.textContent = "Something went wrong. Please try again.";
+        formMessage.className = "form-message error";
+    }
+
+    button.disabled = false;
+    button.textContent = "Send Message →";
+});
+</script>
+</body>
+
+</html>
+
+
+
+
+{% endblock %}

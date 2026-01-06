@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="container">
+        <div class="error-content" data-animate="fade-up">
+            <span class="error-code text-gradient">500</span>
+            <h1>Server Error</h1>
+            <p>Something went wrong on our end. Our team has been notified.</p>
+            <div class="error-icon">🚀</div>
+            <a href="{{ url_for('index') }}" class="btn btn-glow">Return Home →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

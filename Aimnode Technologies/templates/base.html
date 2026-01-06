@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}Aimnode Technologies - Empowering brands and transforming digital landscapes{% endblock %}">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="icon" href="{{ url_for('static', filename='images/aimnode_-_logo_white.png') }}" type="image/png">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <a href="{{ url_for('index') }}" class="logo">
+                    <div class="logo-icon"><img src="{{ url_for('static', filename='images/aimnode_-_logo_white.png') }}" alt=""></div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+                    <a href="#about" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                    <a href="#works" class="nav-link {% if request.endpoint == 'works' %}active{% endif %}">Works</a>
+                    <a href="#blog" class="nav-link {% if request.endpoint == 'blog' %}active{% endif %}">Blog</a>
+                    <a href="#contact" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="nav-cta">
+                    <a href="#contact" class="btn btn-glow">Get Started</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <a href="{{ url_for('index') }}" class="logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">AIMNODE</span>
+                    </a>
+                    <p>Transforming digital landscapes with innovative solutions. Your vision, our expertise, limitless possibilities.</p>
+                    <div class="social-links">
+                        <a href="https://x.com/aimnode" class="social-link" target="_blank">𝕏</a>
+                        <a href="https://www.linkedin.com/company/aimnode-technologies/posts/?feedView=all" class="social-link" target="_blank">in</a>
+                        <a href="https://www.instagram.com/aimnode_technologies/" class="social-link" target="_blank">📷</a>
+                        <a href="https://www.facebook.com/profile.php?id=100092235552139#" class="social-link" target="_blank">f</a>
+                    </div>
+                </div>
+                <!-- Company -->
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="{{ url_for('blog') }}">Blog</a></li>
+                        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>📍 123 Innovation Street, Tech City, TC 12345</p>
+                    <p>✉️ hello@aimnode.com</p>
+                    <p>📞 +1 234 567 890</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; {{ year }} Aimnode Technologies. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
